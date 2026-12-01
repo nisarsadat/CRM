@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.vue';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face { font-family: Inter; src: url('/fonts/Inter-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: Inter; src: url('/fonts/Inter-SemiBold.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: Inter; src: url('/fonts/Inter-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: Vazirmatn; src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: Vazirmatn; src: url('/fonts/Vazirmatn-SemiBold.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: Vazirmatn; src: url('/fonts/Vazirmatn-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: Vazirmatn; src: url('/fonts/Vazirmatn-Latin-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Vazirmatn; src: url('/fonts/Vazirmatn-Latin-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Arabic'; src: url('/fonts/NotoSansArabic-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans Arabic'; src: url('/fonts/NotoSansArabic-SemiBold.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans Arabic'; src: url('/fonts/NotoSansArabic-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans Arabic'; src: url('/fonts/NotoSansArabic-Latin-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF; }
+@font-face { font-family: 'Noto Sans Arabic'; src: url('/fonts/NotoSansArabic-Latin-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+0000-00FF; }
+
+@theme {
+    --font-sans: Inter, Vazirmatn, 'Noto Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+    --color-accent: #4f46e5;
+}
+
+@layer base {
+    html { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    html[lang='fa'] { font-family: Vazirmatn, Inter, sans-serif; }
+    html[lang='ps'] { font-family: 'Noto Sans Arabic', Vazirmatn, sans-serif; }
+    body {
+        background: #fafafa;
+        color: #18181b;
+        font-size: 14px;
+        line-height: 1.5;
+        letter-spacing: -0.011em;
+    }
+    html[lang='fa'] body, html[lang='ps'] body { letter-spacing: 0; }
+    .dark body { background: #09090b; color: #fafafa; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+}
+
+@layer components {
+    .ui-title { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+    .ui-muted { color: #71717a; }
+    .dark .ui-muted { color: #a1a1aa; }
+    .ui-panel { background: #fff; border: 1px solid #e4e4e7; border-radius: 10px; }
+    .dark .ui-panel { background: #09090b; border-color: #27272a; }
+    .ui-control {
+        height: 2.25rem;
+        width: 100%;
+        border-radius: 8px;
+        border: 1px solid #e4e4e7;
+        background: #fff;
+        padding: 0 0.75rem;
+        font-size: 0.875rem;
+    }
+    textarea.ui-control { height: auto; min-height: 5rem; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .dark .ui-control { border-color: #3f3f46; background: #09090b; }
+    .ui-control:focus { border-color: #4f46e5; outline: none; box-shadow: 0 0 0 3px rgb(79 70 229 / 0.15); }
+    .ui-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        height: 2.25rem;
+        border-radius: 8px;
+        border: 1px solid #e4e4e7;
+        background: #fff;
+        padding: 0 0.75rem;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+    .ui-btn:hover { background: #f4f4f5; }
+    .ui-btn:disabled { opacity: 0.5; }
+    .dark .ui-btn { border-color: #3f3f46; background: #18181b; }
+    .dark .ui-btn:hover { background: #27272a; }
+    .ui-btn-primary { border-color: #18181b; background: #18181b; color: #fff; }
+    .ui-btn-primary:hover { background: #27272a; }
+    .dark .ui-btn-primary { border-color: #fafafa; background: #fafafa; color: #18181b; }
+    .dark .ui-btn-primary:hover { background: #e4e4e7; }
+    .ui-btn-danger { border-color: #fecaca; color: #b91c1c; background: #fff; }
+    .ui-btn-danger:hover { background: #fef2f2; }
+    .dark .ui-btn-danger { border-color: #7f1d1d; color: #fca5a5; background: transparent; }
+    .ui-icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 8px;
+        color: #52525b;
+    }
+    .ui-icon-btn:hover { background: #f4f4f5; color: #18181b; }
+    .dark .ui-icon-btn { color: #a1a1aa; }
+    .dark .ui-icon-btn:hover { background: #27272a; color: #fafafa; }
+    .ui-table-wrap { max-height: calc(100vh - 12.5rem); overflow: auto; border: 1px solid #e4e4e7; border-radius: 10px; background: #fff; }
+    .dark .ui-table-wrap { border-color: #27272a; background: #09090b; }
+    .ui-table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+    .ui-table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: #fafafa;
+        color: #71717a;
+        font-weight: 500;
+        text-align: start;
+        padding: 0.55rem 0.75rem;
+        border-bottom: 1px solid #e4e4e7;
+        white-space: nowrap;
+    }
+    .dark .ui-table thead th { background: #18181b; border-color: #27272a; color: #a1a1aa; }
+    .ui-table tbody td { padding: 0.55rem 0.75rem; border-bottom: 1px solid #f4f4f5; vertical-align: middle; white-space: nowrap; }
+    .dark .ui-table tbody td { border-color: #27272a; }
+    .ui-table tbody tr:last-child td { border-bottom: 0; }
+    .ui-table tbody tr:hover td { background: #fafafa; }
+    .dark .ui-table tbody tr:hover td { background: #18181b; }
+    .nav-drawer { transition: transform 150ms ease; }
+    @media (width < 64rem) {
+        .nav-drawer { transform: translateX(-100%); }
+        [dir='rtl'] .nav-drawer { transform: translateX(100%); }
+        .nav-drawer.is-open { transform: none; }
+    }
+    .nav-scroll { overflow-y: auto; scrollbar-width: none; }
+    .nav-scroll::-webkit-scrollbar { width: 0; height: 0; display: none; }
+    .ui-tabs { display: flex; gap: 0.25rem; overflow: auto; border-bottom: 1px solid #e4e4e7; }
+    .dark .ui-tabs { border-color: #27272a; }
+    .ui-tab { height: 2.25rem; border-bottom: 2px solid transparent; padding: 0 0.75rem; color: #71717a; font-size: 0.8125rem; white-space: nowrap; }
+    .ui-tab[data-active='true'] { border-color: #18181b; color: #18181b; font-weight: 500; }
+    .dark .ui-tab[data-active='true'] { border-color: #fafafa; color: #fafafa; }
+    summary.list-none::-webkit-details-marker { display: none; }
+    .tip { position: relative; }
+    .tip[data-tip]:hover::after, .tip[data-tip]:focus-visible::after {
+        content: attr(data-tip);
+        position: absolute;
+        z-index: 50;
+        left: 50%;
+        bottom: calc(100% + 6px);
+        transform: translateX(-50%);
+        white-space: nowrap;
+        border-radius: 6px;
+        background: #18181b;
+        color: #fff;
+        font-size: 12px;
+        line-height: 1;
+        padding: 6px 8px;
+        pointer-events: none;
+    }
+    .tip-side[data-tip]:hover::after, .tip-side[data-tip]:focus-visible::after {
+        left: auto;
+        bottom: auto;
+        inset-inline-start: calc(100% + 8px);
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    .dark .tip[data-tip]:hover::after, .dark .tip[data-tip]:focus-visible::after { background: #fafafa; color: #18181b; }
+}
+
+@media print {
+    .no-print { display: none !important; }
+    body { background: white !important; }
+}
